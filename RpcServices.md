@@ -30,4 +30,4 @@ class MyService implements RpcService {
 }
 ```
 
-Complex types can be an argument as well as the return type. It will work as long as Gson can handle the serialization/deserialization process. You can help it by supplying your own TpyeAdapters.
+Complex types can be an argument as well as the return type. It will work as long as [Gson](https://github.com/google/gson) can handle the serialization/deserialization process. You can help it by supplying your own TpyeAdapters.
