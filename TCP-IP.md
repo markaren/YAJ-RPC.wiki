@@ -32,3 +32,9 @@ public class TcpDemo {
 
 }
 ```
+
+### WARNING
+
+If you are implementing your TCP/IP client in another language, you MUST add a 4 byte header to you message that encodes the length of the trailing message.
+
+Similarly, when parsing incoming messages, you must first decode the first 4 bytes of the message. This represents the length of the remainder of the received transmission. 
