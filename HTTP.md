@@ -38,3 +38,18 @@ In order for your client to work with the server, you must:
 * Set Content-Type to application/json-rpc
 * Use POST
 * Put payload data in the request body
+
+This is how the provided client has been implmented in kotlin: 
+
+```kotlin
+val con = (URL(url).openConnection() as HttpURLConnection).apply {
+    setRequestProperty("Content-Type", "application/json-rpc")
+    requestMethod = "POST"
+    doOutput = true
+    outputStream.use {
+        it.write(msg.toByteArray(Charset.forName("UTF-8")))
+        it.flush()
+    }
+    connect()
+}
+```
