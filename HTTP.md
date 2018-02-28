@@ -30,3 +30,11 @@ public class HttpDemo {
 
 }
 ```
+
+### Implementing you own client
+
+In order for your client to work with the server, you must:
+
+* Set Content-Type to application/json-rpc
+* Use POST
+* Put payload data in the request body
