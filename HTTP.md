@@ -12,7 +12,7 @@ public class HttpDemo {
 
         RpcHandler handler = new RpcHandler(new SampleService());
 
-        int port = PortFinder.availablePort();
+        int port = 9997;
         RpcServer server = new RpcHttpServer(handler);
         server.start(port);
 
