@@ -8,7 +8,7 @@ Services are defined as regular methods as shown below.
 @RpcMethod
 public String greet(String name) {...}
 ```
-For a more elaborate example see [RpcServices] (https://github.com/markaren/YAJ-RPC/wiki/RpcServices)
+For a more elaborate example see [RpcServices](https://github.com/markaren/YAJ-RPC/wiki/RpcServices)
 
 For your convenience, it comes bundled with ready to use server and clients for: 
 
