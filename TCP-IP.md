@@ -31,11 +31,11 @@ public class TcpDemo {
 
         CountDownLatch latch = new CountDownLatch(1);
         client.writeAsync("SampleService.greet", params, res -> {
-            System.out.println(res.getResult(String.class));
+            System.out.println(res.getResult(String.class)); //prints 'Hello Client Eastwood!'
             latch.countDown();
             return Unit.INSTANCE;
         });
-        latch.await(1000, TimeUnit.MILLISECONDS);
+        latch.await(1000, TimeUnit.MILLISECONDS); //wait a little bit for the async operation to return
 
         client.close();
         server.close();
