@@ -15,9 +15,10 @@ import java.util.Scanner;
 public class ZmqTest {
 
     public static void main(String[] args) throws IOException {
+
         RpcHandler handler = new RpcHandler(new SampleService());
 
-        int port = PortFinder.availablePort();
+        int port = 9997;
         RpcServer server = new RpcZmqServer(handler);
         server.start(port);
 
