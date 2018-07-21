@@ -2,8 +2,8 @@
 RPC methods are regular methods annotated with @RpcMethod, like so:
 
 ```java
-import info.laht.yaj_rpc.RpcMethod;
-import info.laht.yaj_rpc.AbstractRpcService;
+import info.laht.yajrpc.RpcMethod;
+import info.laht.yajrpc.AbstractRpcService;
 
 class MyService implements RpcService {
 
