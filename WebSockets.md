@@ -22,8 +22,8 @@ class WebSocketDemo {
 
         RpcParams params = RpcParams.listParams("Clint Eastwood");
         RpcResponse response = client.write("SampleService.greet", params).get();
-        String result = response.getResult(String.class); //prints 'Hello Client Eastwood!'
-        System.out.println(result);
+        String result = response.getResult(String.class); 
+        System.out.println(result); //prints 'Hello Client Eastwood!'
 
         client.close();
         server.close();
