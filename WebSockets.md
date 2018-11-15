@@ -7,7 +7,6 @@ import info.laht.yaj_rpc.net.AbstractAsyncRpcClient;
 import info.laht.yaj_rpc.net.RpcServer;
 import info.laht.yaj_rpc.net.ws.RpcWebSocketClient;
 import info.laht.yaj_rpc.net.ws.RpcWebSocketServer;
-import kotlin.Unit;
 
 class WebSocketDemo {
 
@@ -22,14 +21,9 @@ class WebSocketDemo {
         AbstractAsyncRpcClient client = new RpcWebSocketClient("localhost", port);
 
         RpcParams params = RpcParams.listParams("Clint Eastwood");
-        RpcResponse response = client.write("SampleService.greet", params);
+        RpcResponse response = client.write("SampleService.greet", params).get();
         String result = response.getResult(String.class); //prints 'Hello Client Eastwood!'
         System.out.println(result);
-
-        client.writeAsync("SampleService.greet", params, res -> {
-            System.out.println(res.getResult(String.class)); //prints 'Hello Client Eastwood!'
-            return Unit.INSTANCE;
-        });
 
         client.close();
         server.close();
