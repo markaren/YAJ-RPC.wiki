@@ -27,7 +27,7 @@ public class ZmqTest {
         client.notify("SampleService.returnNothing", RpcParams.noParams());
 
         RpcParams params = RpcParams.listParams("Clint Eastwood");
-        RpcResponse response = client.write("SampleService.greet", params);
+        RpcResponse response = client.write("SampleService.greet", params).get();
         String result = response.getResult(String.class); //prints 'Hello Client Eastwood!'
         System.out.println("Response=" + result);
 
