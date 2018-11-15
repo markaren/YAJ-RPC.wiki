@@ -6,7 +6,6 @@ import info.laht.yaj_rpc.net.AbstractAsyncRpcClient;
 import info.laht.yaj_rpc.net.RpcServer;
 import info.laht.yaj_rpc.net.tcp.RpcTcpClient;
 import info.laht.yaj_rpc.net.tcp.RpcTcpServer;
-import kotlin.Unit;
 
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
@@ -25,17 +24,9 @@ public class TcpDemo {
 
         RpcParams params = RpcParams.listParams("Clint Eastwood");
 
-        RpcResponse response = client.write("SampleService.greet", params);
-        String result = response.getResult(String.class); //prints 'Hello Client Eastwood!'
-        System.out.println(result);
-
-        CountDownLatch latch = new CountDownLatch(1);
-        client.writeAsync("SampleService.greet", params, res -> {
-            System.out.println(res.getResult(String.class)); //prints 'Hello Client Eastwood!'
-            latch.countDown();
-            return Unit.INSTANCE;
-        });
-        latch.await(1000, TimeUnit.MILLISECONDS); //wait a little bit for the async operation to return
+        RpcResponse response = client.write("SampleService.greet", params).get();
+        String result = response.getResult(String.class); 
+        System.out.println(result); //prints 'Hello Client Eastwood!'
 
         client.close();
         server.close();
