@@ -1,4 +1,4 @@
-YAJ-RPC comes bundles with a HTTP server and client.
+YAJ-RPC comes bundled with a HTTP server and client.
 
 ```java
 import info.laht.yaj_rpc.net.AbstractRpcClient;
@@ -39,7 +39,7 @@ In order for your client to work with the server, you must:
 * Use POST
 * Put payload data in the request body
 
-This is how the provided client has been implmented in kotlin: 
+This is how the provided client has been implemented in kotlin: 
 
 ```kotlin
 val con = (URL(url).openConnection() as HttpURLConnection).apply {
