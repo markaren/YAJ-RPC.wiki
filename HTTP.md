@@ -17,6 +17,8 @@ public class HttpDemo {
         server.start(port);
 
         AbstractRpcClient client = new RpcHttpClient("localhost", port);
+        // or
+        // AbstractRpcClient client = new RpcOkHttpClient("localhost", port);
         RpcParams params = RpcParams.listParams("Clint Eastwood");
 
         RpcResponse response = client.write("SampleService.greet", params).get();
